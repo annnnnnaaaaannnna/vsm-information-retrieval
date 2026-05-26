@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data caches (regenerated at startup)
+data/queries.txt
+data/qrels.txt
+data/experiment_results.txt
+inverted_index_stem.txt
+inverted_index_nostem.txt
+TF_IDF_stem.txt
+TF_IDF_nostem.txt

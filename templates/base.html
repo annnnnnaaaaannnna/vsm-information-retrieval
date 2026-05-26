@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Information Retrieval{% endblock %} — VSM</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+</head>
+<body>
+  <nav class="nav">
+    <a href="/" class="nav-brand">Vector Space Model</a>
+    <ul class="nav-links">
+      <li><a href="/" {% if request.path == '/' %}class="active"{% endif %}>Search</a></li>
+      <li><a href="/evaluate" {% if request.path == '/evaluate' %}class="active"{% endif %}>Evaluate</a></li>
+      <li><a href="/experiment" {% if request.path == '/experiment' %}class="active"{% endif %}>Experiment</a></li>
+    </ul>
+    <button class="theme-toggle" id="theme-toggle" title="Toggle theme" aria-label="Toggle dark/light theme">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <circle cx="8" cy="8" r="3.5"/>
+        <path d="M8 0v1.5M8 14.5V16M0 8h1.5M14.5 8H16M2.5 2.5l1 1M12.5 12.5l1 1M2.5 13.5l1-1M12.5 3.5l1-1"/>
+      </svg>
+    </button>
+  </nav>
+
+  <main>
+  {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    VSM Information Retrieval System &mdash; TF-IDF + Cosine Similarity &mdash; Final Project
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/theme-toggle.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

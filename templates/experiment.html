@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Experiment{% endblock %}
+
+{% block content %}
+<div class="hero hero--compact">
+  <h1>Stemming Comparison</h1>
+  <p>Retrieval performance with Porter Stemming enabled versus disabled</p>
+</div>
+
+<div class="container">
+  {% if comparison %}
+    <h3 class="section-heading">Per-Metric Comparison</h3>
+    <div class="table-wrapper">
+      <table class="metrics-table comparison-table">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>With Stemming</th>
+            <th>No Stemming</th>
+            <th>Delta</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in comparison %}
+          <tr>
+            <td class="metric-name">{{ row.metric }}</td>
+            <td>{{ "%.4f"|format(row.stem) }}</td>
+            <td>{{ "%.4f"|format(row.nostem) }}</td>
+            <td class="{% if row.delta > 0 %}better{% elif row.delta < 0 %}worse{% endif %}">
+              {{ "%+.4f"|format(row.delta) }}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info-callout">
+      <strong>Summary:</strong>
+      Stemming {{ 'improves' if stemming_wins else 'does not significantly improve' }}
+      overall retrieval performance across the metric suite.
+      {% if stemming_wins %}
+      Porter stemming helps match morphological variants (e.g. <em>explain</em> matches <em>explaining</em>
+      and <em>explanation</em>), improving recall without meaningful precision loss.
+      {% else %}
+      The corpus vocabulary may already be consistent enough that stemming provides limited benefit.
+      {% endif %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <span class="icon">&#9881;</span>
+      <p>Experiment not yet run. Click below to start the automatic stemming comparison.</p>
+    </div>
+  {% endif %}
+
+  <div class="action-bar">
+    <a href="/" class="btn btn-secondary">Back to Search</a>
+    <a href="/experiment" class="btn btn-primary">
+      {% if comparison %}Re-run{% else %}Run{% endif %} Experiment
+    </a>
+  </div>
+</div>
+{% endblock %}

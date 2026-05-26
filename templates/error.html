@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Error{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-top: 4rem;">
+  <div class="card" style="max-width: 480px; margin: 0 auto;">
+    <div class="empty-state" style="padding: 2rem 1rem;">
+      <span class="icon">&#9888;</span>
+      <h2 style="margin-bottom: 0.5rem; font-family: var(--font-display); font-size: 1.4rem; color: var(--text-primary);">
+        {{ error_title or 'Something went wrong' }}
+      </h2>
+      <p>{{ error_message or 'An unexpected error occurred. Please try again.' }}</p>
+      <a href="/" class="btn btn-primary" style="margin-top: 1.5rem;">Back to Search</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Results{% endblock %}
+
+{% block content %}
+<div class="hero hero--compact">
+  <h1>Search Results</h1>
+</div>
+
+<div class="container">
+  <div class="summary-box">
+    <div class="summary-item">
+      <span class="summary-label">Query</span>
+      <span class="summary-value">{{ query }}</span>
+    </div>
+    <div class="summary-item">
+      <span class="summary-label">Top-K</span>
+      <span class="summary-value">{{ top_k }}</span>
+    </div>
+    <div class="summary-item">
+      <span class="summary-label">Stemming</span>
+      <span class="summary-value">{{ stemming_status }}</span>
+    </div>
+    <div class="summary-item">
+      <span class="summary-label">Found</span>
+      <span class="summary-value">{{ results|length }}</span>
+    </div>
+  </div>
+
+  {% if results %}
+    {% for doc_id, score in results %}
+    <div class="result-item">
+      <div class="result-header">
+        <span class="doc-title">Document {{ doc_id }}</span>
+        <span class="doc-score">{{ "%.4f"|format(score) }}</span>
+      </div>
+      <div class="score-bar">
+        <div class="score-bar-fill" style="width: {{ (score * 100)|round }}%;"></div>
+      </div>
+    </div>
+    {% endfor %}
+
+    <div class="action-bar">
+      <a href="/" class="btn btn-secondary">New Search</a>
+      <button class="btn btn-export" onclick="exportResults('csv')">Export CSV</button>
+      <button class="btn btn-export" onclick="exportResults('json')">Export JSON</button>
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <span class="icon">&#9740;</span>
+      <p>No results found for <strong>"{{ query }}"</strong>.</p>
+      <p style="margin-top: 0.3rem; font-size: 0.9rem;">Try different keywords or check your spelling.</p>
+      <a href="/" class="btn btn-primary" style="margin-top: 1.5rem;">New Search</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/export.js') }}"></script>
+{% endblock %}

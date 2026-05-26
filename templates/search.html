@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+
+{% block content %}
+<div class="hero hero--search">
+  <h1>Search the Archive</h1>
+  <p>TF-IDF weighted retrieval with cosine similarity ranking across twenty research paper abstracts</p>
+</div>
+
+<div class="container">
+  <div class="card" style="max-width: 640px; margin: 0 auto;">
+    <form method="POST" class="search-form">
+      <div class="form-group" style="width: 100%; text-align: center;">
+        <label class="form-label" for="query">Enter your search query</label>
+        <input type="text" id="query" name="query" class="search-input"
+               placeholder="e.g. explainable artificial intelligence survey"
+               value="{{ query or '' }}" required autofocus>
+      </div>
+      <div class="search-form-row">
+        <label class="form-label" for="top_k" style="margin: 0;">Top&#8209;K</label>
+        <input type="number" id="top_k" name="top_k" class="input-number"
+               min="1" max="20" value="{{ default_top_k }}">
+        <button type="submit" class="btn btn-primary">Search</button>
+      </div>
+    </form>
+  </div>
+
+  <div style="text-align: center; margin-top: 1.5rem;">
+    <span class="badge {% if stemming_status == 'On' %}badge-on{% else %}badge-off{% endif %}">
+      Stemming: {{ stemming_status }}
+    </span>
+  </div>
+
+  <div class="card" style="max-width: 640px; margin: 1.5rem auto 0;">
+    <h3 style="margin-bottom: 0.8rem; font-family: var(--font-display); font-size: 1rem;">Topic Coverage</h3>
+    <div class="topic-grid">
+      <div class="topic-item"><strong>1&ndash;4</strong> Explainable AI</div>
+      <div class="topic-item"><strong>5&ndash;8</strong> Heart Failure Diagnosis</div>
+      <div class="topic-item"><strong>9&ndash;12</strong> Time Series Forecasting</div>
+      <div class="topic-item"><strong>13&ndash;16</strong> Neural Machine Translation</div>
+      <div class="topic-item"><strong>17&ndash;20</strong> Feature Selection</div>
+    </div>
+  </div>
+</div>
+{% endblock %}
